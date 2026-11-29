@@ -87,6 +87,23 @@ jobs:
       - name: run unit tests
         run: forge test --no-match-contract "LibHeapStress|LibHeapGas" --color never
 
+      - name: check contract line coverage threshold
+        run: |
+          # The full fuzz and invariant campaign ran above; use a bounded campaign under coverage instrumentation.
+          forge coverage \
+            --ir-minimum \
+            --report lcov \
+            --report-file "$RUNNER_TEMP/contracts-coverage.lcov" \
+            --fuzz-runs 64 \
+            --invariant-depth 100 \
+            --invariant-workers 1 \
+            --no-match-contract "LibHeapStress|LibHeapGas" \
+            --no-match-test "test_requestProviderPayout_compaction_path_gas_remains_bounded|test_consumerCancellation_with_maximum_gas_safe_allocations" \
+            --exclude-tests \
+            --color never
+          node scripts/check-contract-coverage.cjs "$RUNNER_TEMP/contracts-coverage.lcov"
+          npm run test:coverage-gate
+
       - name: validate selector manifest and generate ABI
         run: npm run verify:contract-surface
 

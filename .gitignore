@@ -46,6 +46,7 @@ scripts/*
 !scripts/verify_facets.ps1
 
 !scripts/foundry-artifacts.cjs
+!scripts/check-contract-coverage.cjs
 !scripts/upgrade-checkin-facets.cjs
 
 # Generated build and analysis output

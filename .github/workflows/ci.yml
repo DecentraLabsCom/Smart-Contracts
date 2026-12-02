@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  FOUNDRY_VERSION: "1.10.0"
+  FOUNDRY_VERSION: "1.10.1"
 
 permissions:
   contents: read

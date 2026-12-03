@@ -42,7 +42,9 @@ library LibInstitutionalOrg {
         address indexed institution, string organization, bytes32 indexed organizationHash, string backendUrl
     );
 
-    /// @notice Normalizes schacHomeOrganization identifiers to lowercase and validates characters
+    /// @notice Lowercases and validates an already canonical institution-domain key.
+    /// @dev Public-suffix/registrable-domain resolution happens before this admin-controlled
+    ///      registry is called. This helper deliberately preserves every domain label.
     function normalizeOrganization(
         string memory organization
     ) internal pure returns (string memory) {

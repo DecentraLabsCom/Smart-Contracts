@@ -6,9 +6,10 @@ import {LibAppStorage, AppStorage, INSTITUTION_ROLE} from "../../../libraries/Li
 import {LibInstitutionalOrg} from "../../../libraries/LibInstitutionalOrg.sol";
 
 /// @title InstitutionalOrgRegistryFacet
-/// @notice On-chain registry that maps schacHomeOrganization identifiers to provider wallets
+/// @notice On-chain registry that maps canonical institution-domain keys to provider wallets
 /// @dev Domain registration is administration-controlled in production. Role holders may manage
 ///      their existing records, but cannot claim an unverified schacHomeOrganization namespace.
+///      Callers must resolve department subdomains to the institution's registrable domain first.
 contract InstitutionalOrgRegistryFacet {
     using EnumerableSet for EnumerableSet.AddressSet;
     using EnumerableSet for EnumerableSet.Bytes32Set;

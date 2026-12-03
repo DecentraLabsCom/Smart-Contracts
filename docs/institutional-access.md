@@ -24,6 +24,19 @@ JWTs, SAML assertions, passwords and raw session IDs stay off-chain. The
 contract stores only the protocol fields and hashes needed to verify and audit
 the evidence.
 
+## Institutional domain keys
+
+Marketplace and the canonical backend resolve institution identifiers to the
+registrable domain using public-suffix data. Department subdomains such as
+`dept.example.edu` therefore use the institution key `example.edu`.
+
+The Diamond registry is an exact-key registry. Its string normalizer validates
+and lowercases the key but does not implement a public-suffix list. Marketplace
+canonicalizes the domain before its admin-controlled registration and lookup
+calls; other admin tooling must supply the same canonical institution key.
+Existing on-chain subdomain keys require explicit reconciliation before they
+can be used through the canonical institution flow.
+
 ## Check-in: authorization
 
 `ReservationCheckInFacet` moves a reservation from `CONFIRMED` to

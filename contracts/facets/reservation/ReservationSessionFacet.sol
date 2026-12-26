@@ -25,9 +25,9 @@ contract ReservationSessionFacet {
         bytes32 reservationKey;
         string labId;
         bytes32 pucHash;
-        string gatewayId;
-        string sessionId;
-        string accessType;
+        bytes32 gatewayIdHash;
+        bytes32 sessionIdHash;
+        bytes32 accessTypeHash;
         uint64 startedAt;
         bytes32 nonce;
         bytes32 credentialHash;
@@ -60,26 +60,24 @@ contract ReservationSessionFacet {
 
         _validateReservation(s, reservation, input);
 
-        bytes32 gatewayIdHash = keccak256(bytes(input.gatewayId));
-        bytes32 sessionIdHash = keccak256(bytes(input.sessionId));
-        bytes32 accessTypeHash = keccak256(bytes(input.accessType));
-        bytes32 observationKey =
-            keccak256(abi.encode(block.chainid, address(this), gatewayIdHash, sessionIdHash, accessTypeHash));
+        bytes32 observationKey = keccak256(
+            abi.encode(block.chainid, address(this), input.gatewayIdHash, input.sessionIdHash, input.accessTypeHash)
+        );
 
         if (s.reservationSessionStartedRecorded[reservationId]) revert("Session already started");
         if (s.sessionStartedNonceUsed[input.nonce]) revert("Nonce already used");
         if (s.sessionStartedObservationUsed[observationKey]) revert("Session already used");
 
-        bytes32 digest = _hashSessionStarted(input, gatewayIdHash, sessionIdHash, accessTypeHash);
+        bytes32 digest = _hashSessionStarted(input);
         if (!SignatureChecker.isValidSignatureNow(input.signer, digest, input.signature)) {
             revert("Signature mismatch");
         }
 
         s.reservationSessionStarted[reservationId] = ReservationSession({
             signer: input.signer,
-            gatewayIdHash: gatewayIdHash,
-            sessionIdHash: sessionIdHash,
-            accessTypeHash: accessTypeHash,
+            gatewayIdHash: input.gatewayIdHash,
+            sessionIdHash: input.sessionIdHash,
+            accessTypeHash: input.accessTypeHash,
             startedAt: input.startedAt,
             nonce: input.nonce,
             credentialHash: input.credentialHash,
@@ -93,9 +91,9 @@ contract ReservationSessionFacet {
             input.reservationKey,
             reservation.labId,
             input.signer,
-            gatewayIdHash,
-            sessionIdHash,
-            accessTypeHash,
+            input.gatewayIdHash,
+            input.sessionIdHash,
+            input.accessTypeHash,
             input.startedAt,
             input.nonce,
             input.credentialHash,
@@ -147,10 +145,7 @@ contract ReservationSessionFacet {
     }
 
     function _hashSessionStarted(
-        SessionStartedInput calldata input,
-        bytes32 gatewayIdHash,
-        bytes32 sessionIdHash,
-        bytes32 accessTypeHash
+        SessionStartedInput calldata input
     ) private view returns (bytes32) {
         bytes32 structHash = keccak256(
             abi.encode(
@@ -159,9 +154,9 @@ contract ReservationSessionFacet {
                 input.reservationKey,
                 keccak256(bytes(input.labId)),
                 input.pucHash,
-                gatewayIdHash,
-                sessionIdHash,
-                accessTypeHash,
+                input.gatewayIdHash,
+                input.sessionIdHash,
+                input.accessTypeHash,
                 input.startedAt,
                 input.nonce,
                 input.credentialHash,

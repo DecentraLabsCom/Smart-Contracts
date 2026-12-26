@@ -526,7 +526,7 @@ function cancelInstitutionalReservationRequestWithIntent(bytes32 requestId, (add
 ```solidity
 function getReservationSessionStarted(bytes32 reservationKey) view returns ((address signer, bytes32 gatewayIdHash, bytes32 sessionIdHash, bytes32 accessTypeHash, uint64 startedAt, bytes32 nonce, bytes32 credentialHash, bytes32 clientProofHash))
 function hasReservationSessionStarted(bytes32 reservationKey) view returns (bool)
-function markSessionStarted((address signer, bytes32 reservationKey, string labId, bytes32 pucHash, string gatewayId, string sessionId, string accessType, uint64 startedAt, bytes32 nonce, bytes32 credentialHash, bytes32 clientProofHash, bytes signature) input)
+function markSessionStarted((address signer, bytes32 reservationKey, string labId, bytes32 pucHash, bytes32 gatewayIdHash, bytes32 sessionIdHash, bytes32 accessTypeHash, uint64 startedAt, bytes32 nonce, bytes32 credentialHash, bytes32 clientProofHash, bytes signature) input)
 ```
 
 </details>

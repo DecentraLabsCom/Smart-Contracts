@@ -9523,19 +9523,19 @@
             "internalType": "bytes32"
           },
           {
-            "name": "gatewayId",
-            "type": "string",
-            "internalType": "string"
+            "name": "gatewayIdHash",
+            "type": "bytes32",
+            "internalType": "bytes32"
           },
           {
-            "name": "sessionId",
-            "type": "string",
-            "internalType": "string"
+            "name": "sessionIdHash",
+            "type": "bytes32",
+            "internalType": "bytes32"
           },
           {
-            "name": "accessType",
-            "type": "string",
-            "internalType": "string"
+            "name": "accessTypeHash",
+            "type": "bytes32",
+            "internalType": "bytes32"
           },
           {
             "name": "startedAt",

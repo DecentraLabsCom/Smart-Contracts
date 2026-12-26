@@ -496,7 +496,7 @@ abstract contract FullDiamondFixture {
         selectors[0] = _selector("getReservationSessionStarted(bytes32)");
         selectors[1] = _selector("hasReservationSessionStarted(bytes32)");
         selectors[2] = _selector(
-            "markSessionStarted((address,bytes32,string,bytes32,string,string,string,uint64,bytes32,bytes32,bytes32,bytes))"
+            "markSessionStarted((address,bytes32,string,bytes32,bytes32,bytes32,bytes32,uint64,bytes32,bytes32,bytes32,bytes))"
         );
     }
 }

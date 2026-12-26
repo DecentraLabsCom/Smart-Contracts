@@ -361,7 +361,7 @@
       "functions": [
         "getReservationSessionStarted(bytes32)",
         "hasReservationSessionStarted(bytes32)",
-        "markSessionStarted((address,bytes32,string,bytes32,string,string,string,uint64,bytes32,bytes32,bytes32,bytes))"
+        "markSessionStarted((address,bytes32,string,bytes32,bytes32,bytes32,bytes32,uint64,bytes32,bytes32,bytes32,bytes))"
       ]
     }
   ],
